@@ -1,0 +1,44 @@
+name: CI/CD Deploy to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    name: Validate & Deploy to EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML application
+        run: |
+          echo "Verifying index.html..."
+          test -s index.html
+          grep -q "CI/CD" index.html
+          echo "HTML validation passed successfully!"
+
+      - name: Deploy to AWS EC2 via SSH/SCP
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/ec2_key.pem
+          chmod 600 ~/.ssh/ec2_key.pem
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
+          scp -i ~/.ssh/ec2_key.pem -o StrictHostKeyChecking=no index.html "${EC2_USER}@${EC2_HOST}:/var/www/html/index.html"
+          ssh -i ~/.ssh/ec2_key.pem -o StrictHostKeyChecking=no "${EC2_USER}@${EC2_HOST}" "sudo systemctl reload nginx && ls -la /var/www/html/index.html"
+
+      - name: Verify live deployment on EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://${EC2_HOST}/")
+          echo "EC2 HTTP Status: ${HTTP_STATUS}"
+          test "$HTTP_STATUS" -eq 200
