@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI/CD GitHub Actions + AWS EC2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .item {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #10b981;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">v1.0 &mdash; Despliegue Automático Inicial (CI/CD)</span>
+    <h1>Práctica CI/CD con GitHub Actions &amp; AWS EC2</h1>
+    <p class="subtitle">Aplicación web desplegada automáticamente en una instancia EC2 mediante un pipeline de integración y despliegue continuo.</p>
+    <section class="grid">
+      <div class="item">
+        <div class="label">Actividad</div>
+        <div class="value">TI-10S-ISA-A04-GitHub Actions EC2</div>
+      </div>
+      <div class="item">
+        <div class="label">Estudiante</div>
+        <div class="value">Said Andrés Albuja Pozo</div>
+      </div>
+      <div class="item">
+        <div class="label">Repositorio GitHub</div>
+        <div class="value">HadexsA/github-actions-ec2-cicd</div>
+      </div>
+      <div class="item">
+        <div class="label">Instancia AWS EC2</div>
+        <div class="value">ec2-github-actions-cicd (t3.micro)</div>
+      </div>
+      <div class="item">
+        <div class="label">Servidor Web</div>
+        <div class="value">Nginx · Ubuntu (us-east-1)</div>
+      </div>
+      <div class="item">
+        <div class="label">Versión Desplegada</div>
+        <div class="value">v1.0 (Initial Release)</div>
+      </div>
+    </section>
+    <footer class="footer">
+      <span><span class="dot"></span>Pipeline GitHub Actions: Activo</span>
+      <span>Universidad Técnica del Norte</span>
+    </footer>
+  </main>
+</body>
+</html>
